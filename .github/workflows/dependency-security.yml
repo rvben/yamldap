@@ -13,7 +13,7 @@ permissions:
 jobs:
   remediate:
     name: Propose vulnerability fixes
-    uses: rvben/upd/.github/workflows/dependency-remediation.yml@b183939ff7dc62539afb00b3c555ffbfe3c5d58b # v0.18.2
+    uses: rvben/upd/.github/workflows/dependency-remediation.yml@b52729696fb652040b2fa73f81bcb06f1bcf7ca0 # v0.18.8
     with:
       publish: true
       langs: rust
