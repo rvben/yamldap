@@ -52,7 +52,7 @@ rand = "0.8"
 anyhow = "1.0"
 thiserror = "1.0"
 tracing = "0.1"
-tracing-subscriber = { version = "0.3.23", features = ["env-filter"] }
+tracing-subscriber = { version = "0.3.24", features = ["env-filter"] }
 
 # File watching and utilities
 notify = "6.1"
