@@ -21,7 +21,7 @@ jobs:
       min-age: 7d
       max-bump: minor
       update-action-shas: true
-      prepare-command: rustup toolchain install 1.87.0 --profile minimal --component clippy,rustfmt && rustup default 1.87.0
+      prepare-command: rustup toolchain install 1.100.1 --profile minimal --component clippy,rustfmt && rustup default 1.100.1
       validation-command: make fmt-check check lint test docs-check
       fail-on-blocked: true
       branch: automation/upd-dependencies

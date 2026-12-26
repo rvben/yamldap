@@ -1,0 +1,5 @@
+[toolchain]
+# upd: github-releases rust-lang/rust
+channel = "1.100.1"
+profile = "minimal"
+components = ["clippy", "rustfmt"]

@@ -15,7 +15,7 @@ concurrency:
 
 env:
   CARGO_TERM_COLOR: always
-  RUST_VERSION: 1.87.0
+  RUST_VERSION: 1.100.1  # upd: github-releases rust-lang/rust
 
 jobs:
   validate:
