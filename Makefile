@@ -1,7 +1,7 @@
 # The minimum supported Rust version, as a rustup toolchain name.
 MSRV = $(shell sed -n 's/^rust-version = "\([0-9]*\.[0-9]*\)"$$/\1.0/p' Cargo.toml)
 
-.PHONY: all audit lint-actions build build-target build-all-targets check ci clean docs-check msrv \
+.PHONY: all audit lint-actions build build-target build-all-targets check ci ci-tools clean docs-check fuzz-check msrv test-ci \
 	docker-build docker-buildx docker-compose-registry docker-compose-up docker-login \
 	docker-push docker-push-dockerhub docker-run docker-setup docker-stop fmt fmt-check \
 	help lint package-check publish-crate publish-crate-dry release release-check \
@@ -36,6 +36,10 @@ build-all-targets:
 # Run all tests
 test:
 	cargo test --locked --all-targets --all-features -- --nocapture
+
+# Run all tests the way CI does (output captured).
+test-ci:
+	cargo test --locked --all-targets --all-features
 
 # Run unit tests only
 test-unit:
@@ -169,6 +173,10 @@ check:
 msrv:
 	cargo +$(MSRV) check --locked --all-targets --all-features
 
+# Compile the fuzz targets.
+fuzz-check:
+	cargo check --locked --manifest-path fuzz/Cargo.toml --bins
+
 # Build documentation with warnings treated as errors.
 docs-check:
 	RUSTDOCFLAGS="-D warnings" cargo doc --locked --no-deps --all-features
@@ -180,6 +188,11 @@ package-check:
 # Lint the GitHub Actions workflows at medium severity and above.
 lint-actions:
 	uvx zizmor@1.33.1 --min-severity=medium .github/workflows/
+
+# Install the pinned cargo-audit and cargo-deny that make audit needs.
+ci-tools:
+	cargo install cargo-audit --version 0.22.1 --locked
+	cargo install cargo-deny --version 0.19.0 --locked
 
 # Check the locked dependency graph against the RustSec advisory database.
 audit:
