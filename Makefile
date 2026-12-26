@@ -1,4 +1,7 @@
-.PHONY: all audit lint-actions build build-target build-all-targets check ci clean docs-check \
+# The minimum supported Rust version, as a rustup toolchain name.
+MSRV = $(shell sed -n 's/^rust-version = "\([0-9]*\.[0-9]*\)"$$/\1.0/p' Cargo.toml)
+
+.PHONY: all audit lint-actions build build-target build-all-targets check ci clean docs-check msrv \
 	docker-build docker-buildx docker-compose-registry docker-compose-up docker-login \
 	docker-push docker-push-dockerhub docker-run docker-setup docker-stop fmt fmt-check \
 	help lint package-check publish-crate publish-crate-dry release release-check \
@@ -161,6 +164,10 @@ fmt-check:
 check:
 	cargo check --locked --all-targets --all-features
 	cargo check --locked --manifest-path fuzz/Cargo.toml --bins
+
+# Check that the crate builds on the declared minimum supported Rust version.
+msrv:
+	cargo +$(MSRV) check --locked --all-targets --all-features
 
 # Build documentation with warnings treated as errors.
 docs-check:
